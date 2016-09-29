@@ -20,6 +20,7 @@ Neo4j是一个高性能的,NOSQL图形数据库，它将结构化数据存储在
 ###**2.2程序细节及调用方法**
 ####2.2.1节点相关操作
 **2.2.1.1节点创建**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`createNode`
 
@@ -28,42 +29,60 @@ Neo4j是一个高性能的,NOSQL图形数据库，它将结构化数据存储在
 调用示例：传入参数：1.节点标签名 2.节点属性。返回，创建的节点副本
 `node1=neoObj.createNode([u"Person"], {u'name':u'Jerr'})`
 **2.2.1.2节点查询**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`selectNodeElementsFromDB`
+
 ![此处输入图片的描述][3]
+
 调用示例：传入参数，1.节点标签 2.相关条件 3.节点属性。返回，节点列表
 `nodes = neoObj.selectNodeElementsFromDB("teacher", ["_.age > 37"], {u'name':u'liulijun'})`
 **2.2.1.3节点删除**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`deleteNodeFromDB`
+
 ![此处输入图片的描述][4]
+
 调用示例：传入参数，1.节点副本
 ####2.2.2关系相关操作
 **2.2.2.1关系创建**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`createRelationship`
+
 ![此处输入图片的描述][5]
+
 调用示例：传入参数，1.关系的标签 2.起始节点 3.终止节点 4.关系的属性
 `relation=neoObj.createRelationship("KNOWS", node1, node2, propertyDic={u'where':u'china'})`
 
 **2.2.2.2关系删除**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`deleteRelationshipsFromDB`
+
 ![此处输入图片的描述][6]
+
 调用示例：传入参数，1.关系
 `neoObj.deleteRelationshipsFromDB(rel)`
 
 **2.2.2.3关系查询**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`selectRelationshipsFromDB`
+
 ![此处输入图片的描述][7]
+
 调用示例：传入参数，1.起始节点 2.关系类型 3.终止节点 4.是否不在乎关系的方向 5.限制个数。返回，关系列表
 `relationship=neoObj.selectRelationshipsFromDB(node2[0], None, node3[0], True, None)`
 
 **2.2.3.1构建子图及加载数据进入数据库**
+
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
 代码细节：函数`unionSubGraphs` `constructSubGraphInDB`
+
 ![此处输入图片的描述][8]
+
 不管是创建的节点还是关系，都只是存在于程序中的副本，并没有真的写进数据库。写进数据库必须要先把节点和关系构建成一个小的图，然后再加进去
 调用示例：
 `
@@ -74,11 +93,13 @@ neoObj.constructSubGraphInDB(node1)
 
 ###**2.3目前数据库的内容**
 **2.3.1节点信息**
+
 有两类节点，一种是标签名为‘bz’的病症节点，共2283个
 一种是标签名为‘sc’的食材节点，共1538个
 两种节点都只有一个属性 name 来表示他们的名字
 
 **2.3.2关系信息**
+
 我们数据库里的关系信息有三种，分别是 病症->病症/食材->食材/食材->病症 这三种。但是关系的标签都统一写成‘关联’
 关系的属性用次向量来表示两个实体之间的关联程度
 如：![此处输入图片的描述][9]
