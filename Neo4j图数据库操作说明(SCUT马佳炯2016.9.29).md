@@ -28,6 +28,7 @@ Neo4j是一个高性能的,NOSQL图形数据库，它将结构化数据存储在
 
 调用示例：传入参数：1.节点标签名 2.节点属性。返回，创建的节点副本
 `node1=neoObj.createNode([u"Person"], {u'name':u'Jerr'})`
+
 **2.2.1.2节点查询**
 
 代码位置：graph-mind项目，`/src/org_ailab_data/graph/neoDataGraphOpt.py`
@@ -102,18 +103,19 @@ neoObj.constructSubGraphInDB(node1)
 
 我们数据库里的关系信息有三种，分别是 病症->病症/食材->食材/食材->病症 这三种。但是关系的标签都统一写成‘关联’
 关系的属性用次向量来表示两个实体之间的关联程度
-如：![此处输入图片的描述][9]
+如：
+![此处输入图片的描述][9]
 表示的是从‘木耳/n’到‘黑木耳/n’的关系，里面有5个属性
 白木耳/nr:0.639062643051,水发/n:0.61585354805,菇类/n:0.566718578339,豆芽/n:0.556107580662,黄花/n:0.547193109989
  
 
 
-  [1]: http://chuantu.biz/t5/36/1475060510x3340468439.png
-  [2]: http://chuantu.biz/t5/36/1475069828x3340468439.png
-  [3]: http://chuantu.biz/t5/36/1475070186x3340468439.png
-  [4]: http://chuantu.biz/t5/36/1475070791x3340468439.png
-  [5]: http://chuantu.biz/t5/36/1475070977x3340468439.png
-  [6]: http://chuantu.biz/t5/36/1475071426x3340468439.png
-  [7]: http://chuantu.biz/t5/36/1475073032x3340468439.png
-  [8]: http://chuantu.biz/t5/36/1475073393x3340468439.png
-  [9]: http://chuantu.biz/t5/36/1475075369x3340468439.png
+[1]: http://chuantu.biz/t5/36/1475060510x3340468439.png
+[2]: http://chuantu.biz/t5/36/1475069828x3340468439.png
+[3]: http://chuantu.biz/t5/36/1475070186x3340468439.png
+[4]: http://chuantu.biz/t5/36/1475070791x3340468439.png
+[5]: http://chuantu.biz/t5/36/1475070977x3340468439.png
+[6]: http://chuantu.biz/t5/36/1475071426x3340468439.png
+[7]: http://chuantu.biz/t5/36/1475073032x3340468439.png
+[8]: http://chuantu.biz/t5/36/1475073393x3340468439.png
+[9]: http://chuantu.biz/t5/36/1475075369x3340468439.png
