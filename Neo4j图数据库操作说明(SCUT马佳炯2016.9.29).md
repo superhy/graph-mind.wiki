@@ -24,6 +24,7 @@ Neo4j是一个高性能的,NOSQL图形数据库，它将结构化数据存储在
 代码细节：函数`createNode`
 
 ![例图2][2]
+
 调用示例：传入参数：1.节点标签名 2.节点属性。返回，创建的节点副本
 `node1=neoObj.createNode([u"Person"], {u'name':u'Jerr'})`
 **2.2.1.2节点查询**
