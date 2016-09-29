@@ -117,6 +117,3 @@ neoObj.constructSubGraphInDB(node1)
   [7]: http://chuantu.biz/t5/36/1475073032x3340468439.png
   [8]: http://chuantu.biz/t5/36/1475073393x3340468439.png
   [9]: http://chuantu.biz/t5/36/1475075369x3340468439.png
-  [10]: http://chuantu.biz/t5/36/1475073032x3340468439.png
-  [11]: http://chuantu.biz/t5/36/1475073393x3340468439.png
-  [12]: http://chuantu.biz/t5/36/1475073032x3340468439.png
